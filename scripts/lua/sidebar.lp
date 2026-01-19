@@ -83,6 +83,16 @@
                         </span>
                     </a>
                 </li>
+                <li class="menu-group<? if scriptname == 'projects' then ?> active<? end ?>">
+                    <a href="<?=webhome?>projects">
+                        <i class="fa fa-fw menu-icon fa-folder-open"></i>
+                        <span>Projects
+                            <span class="pull-right-container">
+                                <span class="label label-primary pull-right" id="num_projects" title="Number of projects"></span>
+                            </span>
+                        </span>
+                    </a>
+                </li>
 
                 <li class="header text-uppercase">DNS Control</li>
                 <!-- Enable/Disable Blocking -->
