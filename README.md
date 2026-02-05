@@ -237,3 +237,7 @@ A local API documentation can be found at `/api/docs`:
 <p align="center">
   <img src="https://pi-hole.github.io/graphics/Screenshots/v6/v6_API.gif" alt="API documentation">
 </p>
+
+---
+
+The Pi-hole Web Interface repository is open-source and available at [pi-hole/web on GitHub](https://github.com/pi-hole/web).
