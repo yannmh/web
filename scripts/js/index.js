@@ -126,7 +126,7 @@ function updateQueryTypesPie() {
 
     // Fill chart with data (only include query types which appeared recently)
     for (const [item, value] of Object.entries(data.types)) {
-      if (value > 0) {
+      if (value > 0 && sum > 0) {
         v.push((100 * value) / sum);
         c.push(THEME_COLORS[i % THEME_COLORS.length]);
         k.push(item);
@@ -254,7 +254,7 @@ function updateForwardDestinationsPie() {
         upstreams[label] += "#" + item.port;
       }
 
-      const percent = (100 * item.count) / sum;
+      const percent = sum > 0 ? (100 * item.count) / sum : 0;
       values.push([label, percent, THEME_COLORS[i++ % THEME_COLORS.length]]);
     }
 
@@ -342,7 +342,7 @@ function updateTopClientsTable(blocked) {
         '">' +
         utils.escapeHtml(clientname) +
         "</a>";
-      percentage = (client.count / sum) * 100;
+      percentage = sum > 0 ? (client.count / sum) * 100 : 0;
 
       // Add row to table
       clienttable.append(
@@ -420,7 +420,7 @@ function updateTopDomainsTable(blocked) {
         '">' +
         urlText +
         "</a>";
-      percentage = (item.count / sum) * 100;
+      percentage = sum > 0 ? (item.count / sum) * 100 : 0;
       domaintable.append(
         "<tr> " +
           utils.addTD(url) +
@@ -649,6 +649,7 @@ $(() => {
             title(tooltipTitle) {
               const label = tooltipTitle[0].label;
               const time = label.match(/(\d?\d):?(\d?\d?)/);
+              if (!time) return label;
               const h = Number.parseInt(time[1], 10);
               const m = Number.parseInt(time[2], 10) || 0;
               const from = utils.padNumber(h) + ":" + utils.padNumber(m - 5) + ":00";
@@ -753,6 +754,7 @@ $(() => {
               title(tooltipTitle) {
                 const label = tooltipTitle[0].label;
                 const time = label.match(/(\d?\d):?(\d?\d?)/);
+                if (!time) return label;
                 const h = Number.parseInt(time[1], 10);
                 const m = Number.parseInt(time[2], 10) || 0;
                 const from = utils.padNumber(h) + ":" + utils.padNumber(m - 5) + ":00";

@@ -38,7 +38,7 @@ function CNAMEdomain(data) {
 function CNAMEtarget(data) {
   // Split record in format <cname>,<target>[,<TTL>]
   const CNAMEarr = data.split(",");
-  return CNAMEarr[1].trim();
+  return CNAMEarr.length > 1 ? CNAMEarr[1].trim() : "";
 }
 
 function CNAMEttl(data) {

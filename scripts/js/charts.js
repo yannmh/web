@@ -141,7 +141,8 @@ const customTooltips = function (context) {
     tooltipEl.style.fontSize = tooltip.options.bodyFont.size / fontZoom + "px";
     tooltipEl.style.fontStyle = tooltip.options.bodyFont.style;
     // append Tooltip next to canvas-containing box
-    tooltipEl.ancestor = this.chart.canvas.closest(".box[id]").parentNode;
+    const closestBox = this.chart.canvas.closest(".box[id]");
+    tooltipEl.ancestor = closestBox ? closestBox.parentNode : this.chart.canvas.parentNode;
     tooltipEl.ancestor.append(tooltipEl);
   }
 
@@ -296,13 +297,16 @@ const customTooltips = function (context) {
   // Position tooltip and display
   tooltipEl.style.top = tooltipY.toFixed(1) + "px";
   tooltipEl.style.left = tooltipX.toFixed(1) + "px";
-  if (arrowX === undefined) {
-    tooltipEl.querySelector(".arrow").style.left = "";
-  } else {
-    // Calculate percentage X value depending on the tooltip's
-    // width to avoid hanging arrow out on tooltip width changes
-    const arrowXpercent = ((100 / tooltipWidth) * arrowX).toFixed(1);
-    tooltipEl.querySelector(".arrow").style.left = arrowXpercent + "%";
+  const arrowEl = tooltipEl.querySelector(".arrow");
+  if (arrowEl) {
+    if (arrowX === undefined) {
+      arrowEl.style.left = "";
+    } else {
+      // Calculate percentage X value depending on the tooltip's
+      // width to avoid hanging arrow out on tooltip width changes
+      const arrowXpercent = ((100 / tooltipWidth) * arrowX).toFixed(1);
+      arrowEl.style.left = arrowXpercent + "%";
+    }
   }
 
   tooltipEl.style.opacity = 1;
@@ -350,6 +354,7 @@ function doughnutTooltip(tooltipLabel) {
 // chartjs plugin used by the custom doughnut legend
 const getOrCreateLegendList = (chart, id) => {
   const legendContainer = document.getElementById(id);
+  if (!legendContainer) return document.createElement("ul");
   let listContainer = legendContainer.querySelector("ul");
 
   if (!listContainer) {

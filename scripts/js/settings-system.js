@@ -61,13 +61,13 @@ function updateCachePie(data) {
 
   // Fill chart with data
   for (const [item, value] of Object.entries(data)) {
-    if (value.valid > 0) {
+    if (value.valid > 0 && cacheSize > 0) {
       v.push((100 * value.valid) / cacheSize);
       c.push(item !== "empty" ? THEME_COLORS[i++ % THEME_COLORS.length] : "#80808040");
       k.push(item);
     }
 
-    if (value.stale > 0) {
+    if (value.stale > 0 && cacheSize > 0) {
       // There are no stale empty entries
       v.push((100 * value.stale) / cacheSize);
       c.push(THEME_COLORS[i++ % THEME_COLORS.length]);
@@ -173,7 +173,10 @@ function updateMetrics() {
       setMetrics(metrics, "sysinfo-");
 
       $("#cache-utilization").text(
-        cacheEntries.toLocaleString() + " (" + ((100 * cacheEntries) / cacheSize).toFixed(1) + "%)"
+        cacheEntries.toLocaleString() +
+          " (" +
+          (cacheSize > 0 ? ((100 * cacheEntries) / cacheSize).toFixed(1) : "0.0") +
+          "%)"
       );
 
       $("div[id^='sysinfo-metrics-overlay']").hide();
