@@ -110,7 +110,7 @@ function setInterfaceName(name) {
       async: false,
     })
       .done(data => {
-        name = data.gateway[0].interface;
+        name = data.gateway.length > 0 ? data.gateway[0].interface : "not found";
       })
       .fail(data => {
         apiFailure(data);

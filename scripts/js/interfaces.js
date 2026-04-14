@@ -252,25 +252,23 @@ $(() => {
         }
 
         if (iface.stats.rx_errors !== undefined) {
+          const rxErrPct =
+            iface.stats.rx_packets > 0
+              ? ((iface.stats.rx_errors / iface.stats.rx_packets) * 100).toFixed(1)
+              : "0.0";
           stats.nodes.push({
-            text:
-              "RX errors: " +
-              intl.format(iface.stats.rx_errors) +
-              " (" +
-              ((iface.stats.rx_errors / iface.stats.rx_packets) * 100).toFixed(1) +
-              "%)",
+            text: "RX errors: " + intl.format(iface.stats.rx_errors) + " (" + rxErrPct + "%)",
             icon: "fa fa-download fa-fw",
           });
         }
 
         if (iface.stats.rx_dropped !== undefined) {
+          const rxDropPct =
+            iface.stats.rx_packets > 0
+              ? ((iface.stats.rx_dropped / iface.stats.rx_packets) * 100).toFixed(1)
+              : "0.0";
           stats.nodes.push({
-            text:
-              "RX dropped: " +
-              intl.format(iface.stats.rx_dropped) +
-              " (" +
-              ((iface.stats.rx_dropped / iface.stats.rx_packets) * 100).toFixed(1) +
-              "%)",
+            text: "RX dropped: " + intl.format(iface.stats.rx_dropped) + " (" + rxDropPct + "%)",
             icon: "fa fa-download fa-fw",
           });
         }
@@ -283,25 +281,23 @@ $(() => {
         }
 
         if (iface.stats.tx_errors !== undefined) {
+          const txErrPct =
+            iface.stats.tx_packets > 0
+              ? ((iface.stats.tx_errors / iface.stats.tx_packets) * 100).toFixed(1)
+              : "0.0";
           stats.nodes.push({
-            text:
-              "TX errors: " +
-              intl.format(iface.stats.tx_errors) +
-              " (" +
-              ((iface.stats.tx_errors / iface.stats.tx_packets) * 100).toFixed(1) +
-              "%)",
+            text: "TX errors: " + intl.format(iface.stats.tx_errors) + " (" + txErrPct + "%)",
             icon: "fa fa-upload fa-fw",
           });
         }
 
         if (iface.stats.tx_dropped !== undefined) {
+          const txDropPct =
+            iface.stats.tx_packets > 0
+              ? ((iface.stats.tx_dropped / iface.stats.tx_packets) * 100).toFixed(1)
+              : "0.0";
           stats.nodes.push({
-            text:
-              "TX dropped: " +
-              intl.format(iface.stats.tx_dropped) +
-              " (" +
-              ((iface.stats.tx_dropped / iface.stats.tx_packets) * 100).toFixed(1) +
-              "%)",
+            text: "TX dropped: " + intl.format(iface.stats.tx_dropped) + " (" + txDropPct + "%)",
             icon: "fa fa-upload fa-fw",
           });
         }

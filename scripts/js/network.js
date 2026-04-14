@@ -56,6 +56,8 @@ function parseColor(input) {
   if (match) {
     return [match[1], match[2], match[3]];
   }
+
+  return [0, 0, 0];
 }
 
 function deleteNetworkEntry() {
