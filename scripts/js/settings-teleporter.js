@@ -90,7 +90,9 @@ $("#GETTeleporter").on("click", () => {
       const url = globalThis.URL.createObjectURL(data);
 
       a.href = url;
-      a.download = xhr.getResponseHeader("Content-Disposition").match(/filename="([^"]*)"/)[1];
+      const disposition = xhr.getResponseHeader("Content-Disposition");
+      const match = disposition ? disposition.match(/filename="([^"]*)"/) : null;
+      a.download = match ? match[1] : "pi-hole-teleporter.zip";
       document.body.append(a);
       a.click();
       a.remove();

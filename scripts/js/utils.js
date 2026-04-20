@@ -336,7 +336,7 @@ function addFromQueryLog(domain, list) {
         } else {
           // Failure
           alNetworkErr.hide();
-          alCustomErr.html(response.message);
+          alCustomErr.text(response.message);
           alFailure.fadeIn(1000);
           setTimeout(() => {
             alertModal.modal("hide");
